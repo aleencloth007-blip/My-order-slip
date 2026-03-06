@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অর্ডারশীট - পেমেন্টসহ</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; padding: 15px; margin: 0; }
+        .form-container { background: #fff; padding: 20px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); width: 100%; max-width: 480px; border-top: 6px solid #d81b60; }
+        h2 { text-align: center; color: #d81b60; margin-bottom: 20px; font-size: 24px; border-bottom: 2px solid #fce4ec; padding-bottom: 10px; }
+        
+        label { font-weight: bold; display: block; margin-top: 12px; color: #333; font-size: 14px; }
+        input, select { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 15px; }
+        
+        .section-title { background: #f8f9fa; padding: 10px; border-radius: 5px; margin-top: 20px; font-weight: bold; color: #555; border-left: 4px solid #d81b60; }
+        
+        .payment-box { background: #fff0f6; border: 1px dashed #d81b60; padding: 15px; border-radius: 10px; margin-top: 15px; text-align: center; }
+        .payment-method { display: flex; justify-content: space-around; margin-top: 10px; }
+        .method-item { font-size: 14px; font-weight: bold; color: #444; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        
+        button { width: 100%; background-color: #25d366; color: white; border: none; padding: 15px; margin-top: 25px; border-radius: 30px; cursor: pointer; font-size: 18px; font-weight: bold; transition: 0.3s; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); }
+        button:hover { background-color: #128c7e; transform: scale(1.02); }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>🛍️ অনলাইন অর্ডারশীট</h2>
+    
+    <div class="section-title">👤 কাস্টমার ইনফো</div>
+    <label>নাম:</label>
+    <input type="text" id="name" placeholder="আপনার নাম">
+    
+    <label>মোবাইল নং:</label>
+    <input type="tel" id="phone" placeholder="০১৭XXXXXXXX">
+
+    <div class="section-title">📍 ঠিকানা</div>
+    <label>রাস্তা / হাউজ নং:</label>
+    <input type="text" id="road" placeholder="রাস্তা নং বা নাম">
+    
+    <label>এলাকা / গ্রাম:</label>
+    <input type="text" id="area" placeholder="এলাকার নাম">
+
+    <div class="grid">
+        <div>
+            <label>জেলা:</label>
+            <input type="text" id="district" placeholder="আপনার জেলা">
+        </div>
+        <div>
+            <label>বিভাগ:</label>
+            <select id="division">
+                <option value="">বাছাই করুন</option>
+                <option value="ঢাকা">ঢাকা</option>
+                <option value="চট্টগ্রাম">চট্টগ্রাম</option>
+                <option value="রাজশাহী">রাজশাহী</option>
+                <option value="খুলনা">খুলনা</option>
+                <option value="বরিশাল">বরিশাল</option>
+                <option value="সিলেট">সিলেট</option>
+                <option value="রংপুর">রংপুর</option>
+                <option value="ময়মনসিংহ">ময়মনসিংহ</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="section-title">📦 প্রোডাক্ট ডিটেইলস</div>
+    <label>প্রোডাক্ট এর নাম:</label>
+    <input type="text" id="p_name" placeholder="কি কিনতে চান?">
+
+    <div class="grid">
+        <div>
+            <label>সাইজ:</label>
+            <input type="text" id="p_size" placeholder="যেমন: M, XL">
+        </div>
+        <div>
+            <label>কালার:</label>
+            <input type="text" id="p_color" placeholder="যেমন: লাল">
+        </div>
+    </div>
+    
+    <label>পরিমাণ:</label>
+    <input type="number" id="p_qty" value="1" min="1">
+
+    <div class="payment-box">
+        <strong>💳 পেমেন্ট তথ্য (বিকাশ/নগদ)</strong><br>
+        <span style="font-size: 13px; color: #666;">টাকা পাঠিয়ে নিচের বক্সে ট্রানজেকশন ID লিখুন</span>
+        <div class="payment-method">
+            <div class="method-item">💖 বিকাশ: 8801760049677</div>
+            <div class="method-item">🧡 নগদ: 8801760049677</div>
+        </div>
+        <input type="text" id="p_trx" placeholder="Transaction ID (প্রযোজ্য হলে)">
+    </div>
+
+    <button onclick="sendOrder()">WhatsApp-এ অর্ডার করুন</button>
+</div>
+
+<script>
+    function sendOrder() {
+        //
+        const myWhatsAppNumber = "8801760094677"; 
+
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const road = document.getElementById('road').value;
+        const area = document.getElementById('area').value;
+        const district = document.getElementById('district').value;
+        const division = document.getElementById('division').value;
+        
+        const p_name = document.getElementById('p_name').value;
+        const p_size = document.getElementById('p_size').value;
+        const p_color = document.getElementById('p_color').value;
+        const p_qty = document.getElementById('p_qty').value;
+        const p_trx = document.getElementById('p_trx').value;
+
+        if(!name || !phone || !p_name) {
+            alert("দয়া করে নাম, মোবাইল নম্বর এবং প্রোডাক্টের নাম লিখুন!");
+            return;
+        }
+
+        let message = "*নতুন অর্ডার কনফার্মেশন*%0A";
+        message += "--------------------------%0A";
+        message += "*নাম:* " + name + "%0A";
+        message += "*মোবাইল:* " + phone + "%0A%0A";
+        
+        message += "*ঠিকানা:-*%0A";
+        message += "রাস্তা: " + road + "%0A";
+        message += "এলাকা: " + area + "%0A";
+        message += "জেলা: " + district + "%0A";
+        message += "বিভাগ: " + division + "%0A%0A";
+        
+        message += "*প্রোডাক্ট বিবরণ:-*%0A";
+        message += "নাম: " + p_name + "%0A";
+        message += "সাইজ: " + p_size + "%0A";
+        message += "কালার: " + p_color + "%0A";
+        message += "পরিমাণ: " + p_qty + " টি%0A%0A";
+
+        if(p_trx) {
+            message += "*পেমেন্ট TrxID:* " + p_trx + "%0A";
+        }
+        
+        message += "--------------------------%0A";
+        message += "_দ্রুত ডেলিভারি চাই_";
+
+        const url = "https://wa.me/" + myWhatsAppNumber + "?text=" + message;
+        window.open(url, '_blank').focus();
+    }
+</script>
+
+</body>
+</html>
